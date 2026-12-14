@@ -1,0 +1,58 @@
+Домашнє завдання 7, крок A: схема бази моєї програми
+=====================================================
+
+Програма (з домашнього 5 або 6): Аналіз моделей аерофритюрниць (airfryers_report)
+Що зберігає база (1–2 речення): База зберігає каталог моделей аерофритюрниць, режими приготування
+та подарункові аксесуари в комплекті для маркетингового порівняння лінійок і цінової пропозиції при продажу.
+
+
+Таблиця 1: airfryers
+    стовпець          тип        правила (PK, NOT NULL, UNIQUE, FK → ...)
+    id                INTEGER    PRIMARY KEY AUTOINCREMENT
+    model             TEXT       NOT NULL UNIQUE
+    capacity_l        REAL       NOT NULL
+    power_w           INTEGER    NOT NULL
+    price_uah         INTEGER    NOT NULL
+
+Таблиця 2: cooking_modes
+    стовпець          тип        правила
+    id                INTEGER    PRIMARY KEY AUTOINCREMENT
+    name              TEXT       NOT NULL UNIQUE
+    temp_c            INTEGER    NOT NULL
+    minutes           INTEGER    NOT NULL
+    is_manual         INTEGER    NOT NULL DEFAULT 0
+
+
+Таблиця 3: accessories
+    стовпець          тип        правила
+    id                INTEGER    PRIMARY KEY AUTOINCREMENT
+    name              TEXT       NOT NULL UNIQUE
+   
+
+Таблиця 4: airfryer_modes
+    стовпець          тип         правила
+    airfryer_id       INTEGER    NOT NULL FOREIGN KEY -> airfryers(id)
+    modes_id          INTEGER    NOT NULL FOREIGN KEY -> cooking_modes(id)
+    PRIMARY KEY (airfryer_id, mode_id)
+
+
+Таблиця 5: airfryer_accessories
+    стовпець          тип        правила
+    airfryer_id       INTEGER    NOT NULL FOREIGN KEY -> airfryers(id)
+    accessory_id      INTEGER    NOT NULL FOREIGN KEY -> accessories(id)
+    PRIMARY KEY (airfryer_id, accessory_id)
+
+
+Зв'язки:
+  Таблиця 4.airfryer_id -> Таблиця 1.id   (один до багатьох: одна модель airfryers має багато записів у airfryer_modes)
+  Таблиця 4.mode_id -> Таблиця 2.id       (один до багатьох: один режим cooking_modes має багато записів у airfryer_modes)
+  Таблиця 5.airfryer_id -> Таблиця 1.id   (один до багатьох: одна модель airfryers має багато записів у airfryer_accessories)
+  Таблиця 5.accessory_id -> Таблиця 3.id  (один до багатьох: один аксесуар accessories має багато записів у airfryer_accessories)
+
+
+
+    airfryers(id, model, capacity_l, power_w, price_uah)
+    cooking_modes(id, name, temp_c, minutes, is_manual)
+    accessories(id, name)
+    airfryer_modes(airfryer_id -> airfryers.id, mode_id -> cooking_modes.id)
+    airfryer_accessories(airfryer_id -> airfryers.id, accessory_id -> accessories.id)
