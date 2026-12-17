@@ -1,5 +1,5 @@
-# read_db.py — читаємо базу habits.db з Python через pandas.
-# Запуск:  python read_db.py   (habits.db має лежати поруч; якщо немає — python make_db.py)
+# read_db.py — читаємо базу airfryers.db з Python через pandas.
+# Запуск:  python read_db.py   (airfryers.db має лежати поруч; якщо немає — python make_db.py)
 # Потрібно лише pandas: sqlite3 вже вбудований у Python.
 
 import sqlite3
@@ -11,6 +11,7 @@ DB_FILE = Path(__file__).resolve().parent / "airfryers.db"
 
 # 1. Підключаємося до бази (це просто файл)
 conn = sqlite3.connect(DB_FILE)
+conn.execute("PRAGMA foreign_keys = ON")
 
 # 2. Уся таблиця → DataFrame
 airfryers = pd.read_sql_query("SELECT * FROM airfryers", conn)

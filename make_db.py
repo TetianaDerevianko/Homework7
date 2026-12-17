@@ -10,7 +10,7 @@ DROP TABLE IF EXISTS accessories;
 DROP TABLE IF EXISTS airfryer_modes;
 DROP TABLE IF EXISTS airfryer_accessories;
 
--- 1. Довідник моделей аерофритюрниць (4 моделі)
+-- 1. Довідник моделей аерофритюрниць (10 моделей)
 CREATE TABLE airfryers (
     id    INTEGER PRIMARY KEY AUTOINCREMENT,
     model TEXT NOT NULL UNIQUE,
@@ -59,6 +59,10 @@ AIRFRYERS = [
     ("Cosori Dual Blaze", 6.4, 1750, 6990),
     ("Ninja Foodi Max", 9.5, 2470, 8990),
     ("Xiaomi Smart Air Fryer", 6.5, 1800, 4290),
+    ("Gorenje AF1409DW", 3.5, 1450, 2890),
+    ("Electrolux Explore 6", 5.4, 1800, 5290),
+    ("Moulinex Easy Fry Grill", 4.2, 1400, 4490),
+    ("Cecotec Cecofry Bombastik", 6.0, 1700, 3790),
 ]
 
 # (name, temp_c, minutes, is_manual)
@@ -96,6 +100,14 @@ AIRFRYER_MODES = [
     (5, 1), (5, 2), (5, 3), (5, 4), (5, 5), (5, 6), (5, 7),
     # Xiaomi Smart Air Fryer (id=6): без Піци
     (6, 1), (6, 2), (6, 4), (6, 5), (6, 6), (6, 7),
+    # Gorenje AF1409DW (id=7): базова модель — Картопля фрі, Куриця, Овочі, Ручне налаштування
+    (7, 1), (7, 2), (7, 4), (7, 7),
+    # Electrolux Explore 6 (id=8): без Риби та Випічки
+    (8, 1), (8, 2), (8, 3), (8, 4), (8, 7),
+    # Moulinex Easy Fry Grill (id=9): без Піци та Риби
+    (9, 1), (9, 2), (9, 4), (9, 6), (9, 7),
+    # Cecotec Cecofry Bombastik (id=10): без Риби
+    (10, 1), (10, 2), (10, 3), (10, 4), (10, 6), (10, 7),
 ]
 
 #Подарункові аксесуари в комплекті при продажу
@@ -108,6 +120,14 @@ AIRFRYER_ACCESSORIES = [
     (5, 2), (5, 4), (5, 6),
     # Xiaomi Smart Air Fryer (id=6)
     (6, 1), (6, 3),
+    # Gorenje AF1409DW (id=7)
+    (7, 2),
+    # Electrolux Explore 6 (id=8)
+    (8, 2), (8, 5),
+    # Moulinex Easy Fry Grill (id=9)
+    (9, 4), (9, 6),
+    # Cecotec Cecofry Bombastik (id=10)
+    (10, 1), (10, 3), (10, 6),
 ]
 
 TABLES = (
